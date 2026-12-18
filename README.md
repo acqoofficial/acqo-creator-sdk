@@ -1,14 +1,29 @@
 # ACQO Creator SDK
 
-A Unity package for user-generated content. Creators build items and worlds in the Unity Editor without
-writing code; the SDK checks them, builds an AssetBundle per platform and signs a manifest. A game loads that
-content with a signature and hash check, and removes anything outside an allow-list before the object is
-switched on.
+A Unity package for user-generated content (UGC) in **any** Unity game. Players or artists build items and
+worlds in the Unity Editor without writing code; the SDK checks them, builds an AssetBundle per platform and
+signs a manifest. Your game loads that content with a signature and hash check, and removes anything outside an
+allow-list before the object is switched on.
 
-It is the SDK behind [ACQO](https://github.com/acqoofficial), a virtual community for artists, and it works on
-its own: none of the steps below need the ACQO game, its servers or an account.
+**You do not need the ACQO game, its servers or an account.** The SDK was first built for
+[ACQO](https://github.com/acqoofficial), a virtual community for artists, which is why the types are named
+`Acqo*` and the menu says "ACQO Creator". Treat that as a name, like a prefix: the pipeline (validate, build, sign,
+verify, load) is generic. ACQO is one game that uses it; yours can be another.
 
 > Status: preview (0.2.0-preview.1). The API can still change between previews.
+
+## Is it for your game?
+
+| You want to | Works without ACQO |
+|---|---|
+| Let players make decor, held items, emotes, worlds or rigid wearables (hats, belts) | Yes |
+| Check content against a component allow-list, shader rules and a performance budget | Yes |
+| Build per-platform AssetBundles and sign them | Yes (your own key, kept on your computer) |
+| Load and sanitize user content safely at runtime | Yes |
+| Upload to your own backend, try items on your own avatar | Yes, through two small interfaces (below) |
+| Skinned clothing for your own character | Not yet: the bone check expects the ACQO avatar skeleton (`AcqoAvatarRig`) |
+
+The ACQO-specific parts are small and listed under [Connect your own backend](#connect-your-own-backend).
 
 ## What it does
 
@@ -51,7 +66,7 @@ Or add it to `Packages/manifest.json`:
 
 ## Make content
 
-1. Open **ACQO Creator → Creator SDK**.
+1. Open the window from the Unity menu bar: **ACQO Creator → Creator SDK** (the menu name is just the SDK's name).
 2. Pick a type (wearable, clothing, decor, held item, emote or world) and choose the prefab or scene.
 3. Fill in the details, then **Check**. The first time, the SDK offers to create a validation policy
    (`Assets/AcqoValidationPolicy.asset`) that allows your render pipeline's lit shader; add more shaders there.
@@ -96,10 +111,10 @@ The SDK does not know how accounts, storage or avatars work. A game registers th
 |---|---|---|
 | Sign-in and upload | `IAcqoCreatorAccount` → `AcqoCreatorAccounts.Register(...)` | Step 7 shows **Upload** instead of **Export** |
 | Try on an avatar | `IAcqoFittingRoom` → `AcqoFittingRooms.Register(...)` | Step 5 opens your fitting room in Play Mode |
-| Reference avatar | `AcqoBaseAvatar.Register(modelPath, heightMetres)` | **ACQO Creator → Base Avatar** menu |
+| Reference avatar | `AcqoBaseAvatar.Register(modelPath, heightMetres)` | Optional **ACQO Creator → Base Avatar** menu: a model creators can build clothing on. Skip it if you have none |
 
-Re-check everything on the server. The manifest a creator uploads is only a claim: ACQO's scanner reopens each
-bundle, recomputes the manifest and signs it only after a person reviews the item.
+Re-check everything on the server. The manifest a creator uploads is only a claim: in ACQO, a scanner reopens each
+bundle, recomputes the manifest and signs it only after a person reviews the item. Do the same in your game.
 
 ## Tests
 
@@ -110,12 +125,14 @@ Add the package to `testables` in your project's `Packages/manifest.json`, then 
 "testables": ["com.acqo.creator"]
 ```
 
-## Not included
+## Limits of this preview
 
-- The ACQO avatar model, its fitting room and the ACQO server. Those stay in the game.
-- Cloth physics. The allow-list accepts Magica Cloth 2 components on skinned clothing when that Asset Store
-  package is in the project; it is not part of this SDK.
-- Limits and the allow-list are constants in this version. Making them settings per project is planned.
+- Skinned clothing is checked against the ACQO avatar's bone names. A different character needs a different bone
+  list; making it a setting is planned.
+- The allow-list, size limits and shader rules are constants in this version. Making them settings per project is planned.
+- The ACQO avatar model, its fitting room and the ACQO server stay in the ACQO game, not in this package.
+- Cloth physics: the allow-list accepts Magica Cloth 2 components on skinned clothing when that Asset Store package
+  is in your project. It is not part of this SDK.
 
 ## License
 
