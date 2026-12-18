@@ -21,9 +21,9 @@ namespace Acqo.Creator.Editor
         public string Message;
     }
 
-    // The SDK package does not know how ACQO accounts or storage work. The
-    // game project registers an implementation (Supabase sign-in, quotas,
-    // upload) so the package stays free of game code and server secrets.
+    // The SDK does not know how a game's accounts or storage work. The game
+    // project registers an implementation (sign-in, quotas, upload) so the
+    // package stays free of game code and server secrets.
     public interface IAcqoCreatorAccount
     {
         bool IsSignedIn { get; }

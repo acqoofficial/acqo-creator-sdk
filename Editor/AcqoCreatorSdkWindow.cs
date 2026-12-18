@@ -605,7 +605,7 @@ namespace Acqo.Creator.Editor
                 DrawExport();
                 return;
             }
-            GUILayout.Label("Upload to ACQO", EditorStyles.boldLabel);
+            GUILayout.Label("Upload", EditorStyles.boldLabel);
 
             if (!account.IsSignedIn)
             {
@@ -623,7 +623,7 @@ namespace Acqo.Creator.Editor
 
             EditorGUILayout.LabelField("Account", account.AccountLabel);
             EditorGUILayout.LabelField("Platforms", string.Join(", ", build.Manifest.bundles.Select(b => b.platform)));
-            EditorGUILayout.HelpBox("After upload, the server re-checks everything (hashes, scripts/DLLs, shaders, performance budget), then sends it to an admin for approval.",
+            EditorGUILayout.HelpBox("After upload, the game's server should check the content again: the manifest from the SDK is only what the creator claims.",
                 MessageType.None);
             if (uploadProgress >= 0)
             {
