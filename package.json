@@ -1,0 +1,22 @@
+{
+  "name": "com.acqo.creator",
+  "displayName": "ACQO Creator SDK",
+  "version": "0.2.0-preview.1",
+  "unity": "6000.6",
+  "unityRelease": "12f1",
+  "description": "No-code authoring for user-generated content in Unity: validate items and worlds against a component and shader allow-list and a performance budget, build AssetBundles per platform, sign the manifest, and load it safely at runtime (signature and hash check, sanitizing before activation).",
+  "keywords": ["ugc", "user-generated content", "creator", "assetbundle", "validation", "modding", "sandbox"],
+  "license": "MIT",
+  "author": { "name": "ACQO", "url": "https://github.com/acqoofficial" },
+  "dependencies": {
+    "com.unity.modules.imgui": "1.0.0",
+    "com.unity.modules.physics": "1.0.0"
+  },
+  "samples": [
+    {
+      "displayName": "Load Exported Content",
+      "description": "A MonoBehaviour that verifies and loads a folder made by the SDK's Export step.",
+      "path": "Samples~/LoadExportedContent"
+    }
+  ]
+}

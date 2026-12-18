@@ -1,0 +1,10 @@
+{
+  "name": "Acqo.Creator.Tests.Editor",
+  "rootNamespace": "Acqo.Creator.Tests",
+  "references": ["Acqo.Creator", "Acqo.Creator.Editor", "UnityEngine.TestRunner", "UnityEditor.TestRunner"],
+  "includePlatforms": ["Editor"],
+  "overrideReferences": true,
+  "precompiledReferences": ["nunit.framework.dll"],
+  "autoReferenced": false,
+  "defineConstraints": ["UNITY_INCLUDE_TESTS"]
+}

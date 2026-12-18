@@ -1,0 +1,6 @@
+{
+  "name": "Acqo.Creator.Editor",
+  "rootNamespace": "Acqo.Creator.Editor",
+  "references": ["Acqo.Creator"],
+  "includePlatforms": ["Editor"]
+}

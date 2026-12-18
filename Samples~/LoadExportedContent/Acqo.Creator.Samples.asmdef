@@ -1,0 +1,5 @@
+{
+  "name": "Acqo.Creator.Samples",
+  "rootNamespace": "Acqo.Creator.Samples",
+  "references": ["Acqo.Creator"]
+}

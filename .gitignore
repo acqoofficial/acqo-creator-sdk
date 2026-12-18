@@ -1,0 +1,9 @@
+# Unity creates these when the package is opened as a local package
+*.csproj
+*.sln
+.vs/
+.idea/
+# Never commit signing keys
+*.pem
+*.key
+UserSettings/
