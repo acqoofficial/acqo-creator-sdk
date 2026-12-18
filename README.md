@@ -62,6 +62,12 @@ Or add it to `Packages/manifest.json`:
 5. **Build**.
 6. **Export to folder…** writes the bundles, `acqo-signed-manifest.json` and `acqo-public-key.json`.
 
+The window walks through seven steps. These are the last ones, for a decor item in a project with no game connected:
+
+| Check | Build | Export |
+|---|---|---|
+| ![Check](Documentation~/images/sdk-check.png) | ![Build](Documentation~/images/sdk-build.png) | ![Export](Documentation~/images/sdk-export.png) |
+
 ## Load content in your game
 
 Import the sample **Load Exported Content** from the Package Manager, or:
